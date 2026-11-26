@@ -1,0 +1,33 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "4c2418b"
+  },
+  "schemaVersion": 19,
+  "id": "Form_0xf5hhv",
+  "components": [
+    {
+      "label": "Username",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1inwajm",
+        "columns": null
+      },
+      "id": "Field_1vp8r5i",
+      "key": "username"
+    },
+    {
+      "label": "Password",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1n9vb6v",
+        "columns": null
+      },
+      "id": "Field_0vvq89g",
+      "key": "password"
+    }
+  ],
+  "type": "default"
+}

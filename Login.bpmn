@@ -22,6 +22,7 @@
     <bpmn:userTask id="Activity_1a88kyf" name="Enter login details">
       <bpmn:extensionElements>
         <zeebe:userTask />
+        <zeebe:formDefinition formId="Form_0xf5hhv" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1z0ja6h</bpmn:incoming>
       <bpmn:outgoing>Flow_0jwqlpd</bpmn:outgoing>

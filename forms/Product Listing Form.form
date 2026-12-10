@@ -1,0 +1,161 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "ffa5534"
+  },
+  "schemaVersion": 19,
+  "id": "Form_1v11uop",
+  "components": [
+    {
+      "label": "Product Name",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1tshp92",
+        "columns": null
+      },
+      "id": "Field_0zquvpg",
+      "key": "productName"
+    },
+    {
+      "label": "Description",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_19siwrm",
+        "columns": null
+      },
+      "id": "Field_1x3cthw",
+      "key": "description"
+    },
+    {
+      "label": "Category",
+      "values": [
+        {
+          "label": "Fruit",
+          "value": "fruit"
+        },
+        {
+          "label": "Vegetables",
+          "value": "vegetables"
+        },
+        {
+          "label": "Meat",
+          "value": "meat"
+        },
+        {
+          "label": "Dairy and Eggs",
+          "value": "dairyEggs"
+        },
+        {
+          "label": "Bakery",
+          "value": "bakery"
+        },
+        {
+          "label": "Drinks",
+          "value": "drinks"
+        },
+        {
+          "label": "Other",
+          "value": "other"
+        }
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_0z7nkma",
+        "columns": null
+      },
+      "id": "Field_17xobpd",
+      "key": "category"
+    },
+    {
+      "label": "Price (£)",
+      "type": "number",
+      "layout": {
+        "row": "Row_1drcuap",
+        "columns": null
+      },
+      "id": "Field_0duxbjt",
+      "key": "price",
+      "decimalDigits": 2
+    },
+    {
+      "label": "Quantity",
+      "type": "number",
+      "layout": {
+        "row": "Row_1l5pxxs",
+        "columns": null
+      },
+      "id": "Field_1cmy4jz",
+      "key": "quantity",
+      "decimalDigits": 0,
+      "increment": "1"
+    },
+    {
+      "subtype": "date",
+      "dateLabel": "Availability Start",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_1e9ztud",
+        "columns": null
+      },
+      "id": "Field_07okkeq",
+      "key": "availabilityStart"
+    },
+    {
+      "subtype": "date",
+      "dateLabel": "Availability End",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_1e9ztud",
+        "columns": null
+      },
+      "id": "Field_02hz6bh",
+      "key": "availabilityEnd"
+    },
+    {
+      "label": "Farm Origin",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_06g548r",
+        "columns": null
+      },
+      "id": "Field_1dhx482",
+      "key": "farmOrigin"
+    },
+    {
+      "label": "Is it organic?",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_1n93uwr",
+        "columns": null
+      },
+      "id": "Field_1auyz0c",
+      "key": "isOrganic"
+    },
+    {
+      "label": "Organic Certificate",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1n93uwr",
+        "columns": 13
+      },
+      "id": "Field_0u66w09",
+      "key": "organicCertificate",
+      "conditional": {
+        "hide": "=isOrganic = false"
+      }
+    },
+    {
+      "label": "Allergen Details",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0pvs76g",
+        "columns": null
+      },
+      "id": "Field_1gat6gt",
+      "key": "allergenDetails"
+    }
+  ],
+  "type": "default"
+}

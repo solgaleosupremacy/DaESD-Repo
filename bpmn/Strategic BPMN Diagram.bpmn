@@ -4,6 +4,7 @@
     <bpmn:participant id="Participant_0r8akwr" name="Bristol Regional Food Network" processRef="Process_1wi69f5" />
     <bpmn:participant id="Participant_0uxxxw8" name="External Certification Verifier (Black Box Participant)" />
     <bpmn:messageFlow id="Flow_16nx7i9" sourceRef="Activity_1qbntfh" targetRef="Participant_0uxxxw8" />
+    <bpmn:messageFlow id="Flow_13bdj0c" sourceRef="Participant_0uxxxw8" targetRef="Activity_1x8yct5" />
   </bpmn:collaboration>
   <bpmn:process id="Process_1wi69f5" name="Strategic BPMN Model 2" isExecutable="true">
     <bpmn:laneSet id="LaneSet_0znevtw">
@@ -247,6 +248,10 @@
       <bpmndi:BPMNEdge id="Flow_16nx7i9_di" bpmnElement="Flow_16nx7i9">
         <di:waypoint x="680" y="310" />
         <di:waypoint x="680" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13bdj0c_di" bpmnElement="Flow_13bdj0c">
+        <di:waypoint x="820" y="370" />
+        <di:waypoint x="820" y="310" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

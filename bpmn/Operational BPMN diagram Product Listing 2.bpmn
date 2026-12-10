@@ -4,19 +4,68 @@
     <bpmn:participant id="Participant_15ljgd4" name="Marketplace System" processRef="Process_cm0gst3" />
     <bpmn:participant id="Participant_184uirl" name="External Certification Verifier (Black Box Participant)" />
     <bpmn:participant id="Participant_0idgjcw" name="Producers" processRef="Process_bh9o7ed" />
-    <bpmn:messageFlow id="Flow_1i5vbls" sourceRef="Activity_16brhxc" targetRef="Event_15rpkzo" />
     <bpmn:messageFlow id="Flow_13xkzes" sourceRef="Activity_18kkvu3" targetRef="Participant_184uirl" />
     <bpmn:messageFlow id="Flow_1d4ez9h" sourceRef="Participant_184uirl" targetRef="Event_0xz4vjz" />
     <bpmn:messageFlow id="Flow_0garjnj" sourceRef="Activity_1urefst" targetRef="Event_1td05pa" />
     <bpmn:messageFlow id="Flow_18l7m5q" sourceRef="Activity_17jz3ce" targetRef="Event_1td05pa" />
+    <bpmn:messageFlow id="Flow_0ymgnc7" sourceRef="Activity_16brhxc" targetRef="Event_15rpkzo" />
   </bpmn:collaboration>
-  <bpmn:process id="Process_cm0gst3" name="Operational BPMN diagram 1" isExecutable="true">
+  <bpmn:message id="Message_1576t6g" name="Message_1576t6g">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=request-cert-verification&#10;" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmn:message id="Message_2i38v92" name="product-details-msg-ref">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=recieve-product-details" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmn:process id="Process_bh9o7ed" name="producer_process" isExecutable="true">
+    <bpmn:exclusiveGateway id="Gateway_16zqk42" name="Was the listing added">
+      <bpmn:incoming>Flow_16r4qal</bpmn:incoming>
+      <bpmn:outgoing>Flow_1ctjhqf</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0s2vjl6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Event_0ha8aia" name="Product listing">
+      <bpmn:incoming>Flow_1ctjhqf</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:intermediateCatchEvent id="Event_1td05pa" name="Validation result received">
+      <bpmn:incoming>Flow_0kkp7ts</bpmn:incoming>
+      <bpmn:outgoing>Flow_16r4qal</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_068nn2j" messageRef="Message_11tgr11" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="Activity_16brhxc" name="Fill out &#34;Add Listing&#34; Form">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+        <zeebe:formDefinition formId="Form_1v11uop" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0e9n3w3</bpmn:incoming>
+      <bpmn:outgoing>Flow_0kkp7ts</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_0vrqt74" name="Merge" default="Flow_0e9n3w3">
+      <bpmn:incoming>Flow_0s2vjl6</bpmn:incoming>
+      <bpmn:incoming>Flow_1rsjr67</bpmn:incoming>
+      <bpmn:outgoing>Flow_0e9n3w3</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_16r4qal" sourceRef="Event_1td05pa" targetRef="Gateway_16zqk42" />
+    <bpmn:sequenceFlow id="Flow_0s2vjl6" name="No" sourceRef="Gateway_16zqk42" targetRef="Gateway_0vrqt74">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=isListingValid = false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1ctjhqf" name="Yes" sourceRef="Gateway_16zqk42" targetRef="Event_0ha8aia">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=isListingValid = true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0kkp7ts" sourceRef="Activity_16brhxc" targetRef="Event_1td05pa" />
+    <bpmn:sequenceFlow id="Flow_0e9n3w3" sourceRef="Gateway_0vrqt74" targetRef="Activity_16brhxc" />
+    <bpmn:startEvent id="Event_0jbuk3w" name="Producer wants to list an item">
+      <bpmn:outgoing>Flow_1rsjr67</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="Flow_1rsjr67" sourceRef="Event_0jbuk3w" targetRef="Gateway_0vrqt74" />
+  </bpmn:process>
+  <bpmn:process id="Process_cm0gst3" name="marketplace_process" isExecutable="true">
     <bpmn:sequenceFlow id="Flow_0d1p494" sourceRef="Activity_17jz3ce" targetRef="Event_0cvjpgr" />
     <bpmn:sequenceFlow id="Flow_0kmalhz" sourceRef="Activity_1urefst" targetRef="Event_0gk2dsu" />
     <bpmn:sequenceFlow id="Flow_087w4nk" sourceRef="Gateway_150d80l" targetRef="Activity_17jz3ce" />
-    <bpmn:sequenceFlow id="Flow_18cyuqo" name="No" sourceRef="Gateway_098608r" targetRef="Gateway_150d80l">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=isCertificationValid = false</bpmn:conditionExpression>
-    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_18cyuqo" name="No" sourceRef="Gateway_098608r" targetRef="Gateway_150d80l" />
     <bpmn:sequenceFlow id="Flow_00ms63o" sourceRef="Event_0xz4vjz" targetRef="Gateway_098608r" />
     <bpmn:sequenceFlow id="Flow_1n0r9ym" sourceRef="Activity_18kkvu3" targetRef="Event_0xz4vjz" />
     <bpmn:sequenceFlow id="Flow_0y5z92l" name="No" sourceRef="Gateway_1dfsn8v" targetRef="Gateway_150d80l">
@@ -25,14 +74,12 @@
     <bpmn:sequenceFlow id="Flow_1j45v0z" name="Yes" sourceRef="Gateway_1dfsn8v" targetRef="Activity_18kkvu3">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=organicCertificate != ""</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="Flow_1oj6zby" name="No" sourceRef="Gateway_1bddrpi" targetRef="Gateway_150d80l">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=isListingValid = false</bpmn:conditionExpression>
-    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1oj6zby" name="No" sourceRef="Gateway_1bddrpi" targetRef="Gateway_150d80l" />
     <bpmn:sequenceFlow id="Flow_1cia6zh" name="Yes" sourceRef="Gateway_1bddrpi" targetRef="Activity_1urefst">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=isListingValid = true</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_11el46m" name="Yes" sourceRef="Gateway_098608r" targetRef="Gateway_0lcvbc3">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=isCertificationValid = true</bpmn:conditionExpression>
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=certification_details_msg = "valid"</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_0mahswg" name="Yes" sourceRef="Gateway_0767oi5" targetRef="Gateway_1dfsn8v">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=isOrganic = true</bpmn:conditionExpression>
@@ -72,7 +119,7 @@
       <bpmn:incoming>Flow_0y5z92l</bpmn:incoming>
       <bpmn:outgoing>Flow_087w4nk</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:exclusiveGateway id="Gateway_098608r" name="Is the organic certification valid">
+    <bpmn:exclusiveGateway id="Gateway_098608r" name="Is the organic certification valid" default="Flow_18cyuqo">
       <bpmn:incoming>Flow_00ms63o</bpmn:incoming>
       <bpmn:outgoing>Flow_11el46m</bpmn:outgoing>
       <bpmn:outgoing>Flow_18cyuqo</bpmn:outgoing>
@@ -87,7 +134,7 @@
       <bpmn:outgoing>Flow_1j45v0z</bpmn:outgoing>
       <bpmn:outgoing>Flow_0y5z92l</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:exclusiveGateway id="Gateway_1bddrpi" name="Are the listing details valid">
+    <bpmn:exclusiveGateway id="Gateway_1bddrpi" name="Are the listing details valid" default="Flow_1oj6zby">
       <bpmn:incoming>Flow_042cund</bpmn:incoming>
       <bpmn:outgoing>Flow_1cia6zh</bpmn:outgoing>
       <bpmn:outgoing>Flow_1oj6zby</bpmn:outgoing>
@@ -101,7 +148,7 @@
       <bpmn:extensionElements>
         <zeebe:taskDefinition type="validate_listing" retries="3" />
         <zeebe:properties>
-          <zeebe:property name="camundaModeler:exampleOutputJson" value="{&#10;  &#34;ProductName&#34;: &#34;Tomato&#34;,&#10;  &#34;Price&#34;: 102054,&#10;  &#34;certification-provided&#34;: true,&#10;  &#34;certification-required&#34;: true&#10;}" />
+          <zeebe:property name="camundaModeler:exampleOutputJson" value="{&#10;&#10;  &#34;ProductName&#34;: &#34;Tomato&#34;,&#10;&#10;  &#34;Price&#34;: 102054,&#10;&#10;  &#34;certification-provided&#34;: true,&#10;&#10;  &#34;certification-required&#34;: true&#10;&#10;}" />
         </zeebe:properties>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_01yhbyy</bpmn:incoming>
@@ -121,65 +168,14 @@
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_042cund" sourceRef="Gateway_0lcvbc3" targetRef="Gateway_1bddrpi" />
   </bpmn:process>
-  <bpmn:message id="Message_1576t6g" name="Message_1576t6g">
-    <bpmn:extensionElements>
-      <zeebe:subscription correlationKey="=request-cert-verification&#10;" />
-    </bpmn:extensionElements>
-  </bpmn:message>
-  <bpmn:message id="Message_2i38v92" name="product-details-msg-ref">
-    <bpmn:extensionElements>
-      <zeebe:subscription correlationKey="=recieve-product-details" />
-    </bpmn:extensionElements>
-  </bpmn:message>
-  <bpmn:process id="Process_bh9o7ed" isExecutable="false">
-    <bpmn:exclusiveGateway id="Gateway_16zqk42" name="Was the listing added">
-      <bpmn:incoming>Flow_16r4qal</bpmn:incoming>
-      <bpmn:outgoing>Flow_1ctjhqf</bpmn:outgoing>
-      <bpmn:outgoing>Flow_0s2vjl6</bpmn:outgoing>
-    </bpmn:exclusiveGateway>
-    <bpmn:endEvent id="Event_0ha8aia" name="Product listing">
-      <bpmn:incoming>Flow_1ctjhqf</bpmn:incoming>
-    </bpmn:endEvent>
-    <bpmn:intermediateCatchEvent id="Event_1td05pa" name="Validation result received">
-      <bpmn:incoming>Flow_0kkp7ts</bpmn:incoming>
-      <bpmn:outgoing>Flow_16r4qal</bpmn:outgoing>
-      <bpmn:messageEventDefinition id="MessageEventDefinition_068nn2j" messageRef="Message_11tgr11" />
-    </bpmn:intermediateCatchEvent>
-    <bpmn:userTask id="Activity_16brhxc" name="Fill out &#34;Add Listing&#34; Form">
-      <bpmn:extensionElements>
-        <zeebe:userTask />
-        <zeebe:formDefinition formId="Form_1v11uop" />
-      </bpmn:extensionElements>
-      <bpmn:incoming>Flow_0e9n3w3</bpmn:incoming>
-      <bpmn:outgoing>Flow_0kkp7ts</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:exclusiveGateway id="Gateway_0vrqt74" name="Merge" default="Flow_0e9n3w3">
-      <bpmn:incoming>Flow_0s2vjl6</bpmn:incoming>
-      <bpmn:incoming>Flow_0a4v7xk</bpmn:incoming>
-      <bpmn:outgoing>Flow_0e9n3w3</bpmn:outgoing>
-    </bpmn:exclusiveGateway>
-    <bpmn:sequenceFlow id="Flow_16r4qal" sourceRef="Event_1td05pa" targetRef="Gateway_16zqk42" />
-    <bpmn:sequenceFlow id="Flow_0s2vjl6" name="No" sourceRef="Gateway_16zqk42" targetRef="Gateway_0vrqt74">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=isListingValid = false</bpmn:conditionExpression>
-    </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="Flow_1ctjhqf" name="Yes" sourceRef="Gateway_16zqk42" targetRef="Event_0ha8aia">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=isListingValid = true</bpmn:conditionExpression>
-    </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="Flow_0kkp7ts" sourceRef="Activity_16brhxc" targetRef="Event_1td05pa" />
-    <bpmn:sequenceFlow id="Flow_0e9n3w3" sourceRef="Gateway_0vrqt74" targetRef="Activity_16brhxc" />
-    <bpmn:sequenceFlow id="Flow_0a4v7xk" sourceRef="Event_0jbuk3w" targetRef="Gateway_0vrqt74" />
-    <bpmn:startEvent id="Event_0jbuk3w" name="Producer wants to list an item">
-      <bpmn:outgoing>Flow_0a4v7xk</bpmn:outgoing>
-    </bpmn:startEvent>
-  </bpmn:process>
   <bpmn:message id="Message_11tgr11" name="validation-result-msg">
     <bpmn:extensionElements>
       <zeebe:subscription correlationKey="=certification-result-details-msg" />
     </bpmn:extensionElements>
   </bpmn:message>
-  <bpmn:message id="Message_0iqi1sl" name="certification-details-msg">
+  <bpmn:message id="Message_0iqi1sl" name="certification_details_msg">
     <bpmn:extensionElements>
-      <zeebe:subscription correlationKey="=certification-details-msg" />
+      <zeebe:subscription correlationKey="=certification_details_msg" />
     </bpmn:extensionElements>
   </bpmn:message>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
@@ -390,9 +386,9 @@
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_0jbuk3w_di" bpmnElement="Event_0jbuk3w">
-        <dc:Bounds x="-1548" y="-68" width="36" height="36" />
+        <dc:Bounds x="-1688" y="-68" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="-1574" y="-25" width="89" height="27" />
+          <dc:Bounds x="-1714" y="-25" width="89" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_16r4qal_di" bpmnElement="Flow_16r4qal">
@@ -426,13 +422,9 @@
         <di:waypoint x="-1415" y="-50" />
         <di:waypoint x="-1370" y="-50" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_0a4v7xk_di" bpmnElement="Flow_0a4v7xk">
-        <di:waypoint x="-1512" y="-50" />
+      <bpmndi:BPMNEdge id="Flow_1rsjr67_di" bpmnElement="Flow_1rsjr67">
+        <di:waypoint x="-1652" y="-50" />
         <di:waypoint x="-1465" y="-50" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_1i5vbls_di" bpmnElement="Flow_1i5vbls">
-        <di:waypoint x="-1320" y="-10" />
-        <di:waypoint x="-1320" y="152" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_13xkzes_di" bpmnElement="Flow_13xkzes">
         <di:waypoint x="-840" y="310" />
@@ -450,6 +442,10 @@
       <bpmndi:BPMNEdge id="Flow_18l7m5q_di" bpmnElement="Flow_18l7m5q">
         <di:waypoint x="-200" y="230" />
         <di:waypoint x="-200" y="-32" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ymgnc7_di" bpmnElement="Flow_0ymgnc7">
+        <di:waypoint x="-1320" y="-10" />
+        <di:waypoint x="-1320" y="152" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
